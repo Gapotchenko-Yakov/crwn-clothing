@@ -12,7 +12,6 @@ import './App.css';
 
 import Homepage from './pages/homepage/homepage.component.jsx';
 import ShopPage from './pages/shop/shop.component.jsx';
-import CollectionPreview from './pages/preview-collection/collection-preview.component';
 
 
 const HatsPage = (props) => {
