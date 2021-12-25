@@ -12,6 +12,8 @@ import './App.css';
 
 import Homepage from './pages/homepage/homepage.component.jsx';
 import ShopPage from './pages/shop/shop.component.jsx';
+import SignInAndSignUpPage from './pages/sign-in-and-sign-up/sign-in-and-sign-up.component';
+
 import Header from './components/header/header.component';
 
 
@@ -30,10 +32,11 @@ function App() {
       <Routes>
 
         <Route path="/" element={<Homepage />} />
-        <Route path="/about" element={<h2>About</h2>} />
-        <Route path='/hats' element={<HatsPage />} />
         <Route path='/shop' element={<ShopPage />} />
-        <Route path='/*' element={<h1> Page not found </h1>} />
+        <Route path='/signin' element={<SignInAndSignUpPage />} />
+        <Route path="/*" element={<h1> Page not found </h1>} />
+
+
 
       </Routes>
     </div>
