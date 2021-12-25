@@ -12,6 +12,7 @@ import './App.css';
 
 import Homepage from './pages/homepage/homepage.component.jsx';
 import ShopPage from './pages/shop/shop.component.jsx';
+import Header from './components/header/header.component';
 
 
 const HatsPage = (props) => {
@@ -25,6 +26,7 @@ return (
 function App() {
   return (
     <div>
+      <Header />
       <Routes>
 
         <Route path="/" element={<Homepage />} />
