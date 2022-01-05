@@ -44,7 +44,9 @@ class App extends React.Component {
             ...snapShot.data(),
           })
         })
-        console.log(this.state)
+        console.log('user auth   ', userAuth)
+
+        console.log('after set state   ', this.state)
 
       } else {
         this.setState({currentUser: userAuth})
