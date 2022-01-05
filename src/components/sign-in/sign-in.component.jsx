@@ -46,10 +46,13 @@ class SignIn extends React.Component {
 
                 <FormInput label='password' name='password' value={this.state.password} type='password' handleChange={this.handleChange} required/>
 
-                <CustomButton type='submit'> Sign in </CustomButton>
-                <CustomButton onClick={signInWithGoogle} isGoogleSignIn>
-                     Sign in with Google 
-                </CustomButton>
+                <div className="buttons">
+                    <CustomButton type='submit'> Sign in </CustomButton>
+                    <CustomButton onClick={signInWithGoogle} isGoogleSignIn>
+                        Sign in with Google 
+                    </CustomButton>
+                </div>
+                
 
 
             </form>
