@@ -16,31 +16,53 @@ import SignInAndSignUpPage from './pages/sign-in-and-sign-up/sign-in-and-sign-up
 
 import Header from './components/header/header.component';
 
-
-const HatsPage = (props) => {
-console.log(props)
-return (
-  <div>
-    <h1> HATS PAGE </h1>
-  </div>
-)};
-
-function App() {
-  return (
-    <div>
-      <Header />
-      <Routes>
-
-        <Route path="/" element={<Homepage />} />
-        <Route path='/shop' element={<ShopPage />} />
-        <Route path='/signin' element={<SignInAndSignUpPage />} />
-        <Route path="/*" element={<h1> Page not found </h1>} />
+import { auth } from './firebase/firebase.utils';
 
 
 
-      </Routes>
-    </div>
-  );
+
+class App extends React.Component {
+
+  constructor(props) {
+    super(props);
+    this.state = {
+      currentUser: null,
+    }
+  }
+
+  unsubscribeFromAuth = null;
+
+  componentDidMount() {
+    this.unsubscribeFromAuth = auth.onAuthStateChanged( user => {
+      this.setState({ currentUser: user })
+
+      console.log('user  ', user)
+    })
+  }
+
+  componentWillUnmount() {
+    this.unsubscribeFromAuth()
+  }
+
+
+  render() {
+    return (
+      <div>
+        <Header currentUser={this.state.currentUser}/>
+        <Routes>
+  
+          <Route path="/" element={<Homepage />} />
+          <Route path='/shop' element={<ShopPage />} />
+          <Route path='/signin' element={<SignInAndSignUpPage />} />
+          <Route path="/*" element={<h1> Page not found </h1>} />
+  
+  
+  
+        </Routes>
+      </div>
+    );
+  }
+  
 }
 
 export default App;

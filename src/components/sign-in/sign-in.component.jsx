@@ -3,6 +3,10 @@ import React from "react";
 
 import FormInput from "../form-input/form-input.component";
 import CustomButton from "../custom-button/custom-button.component";
+
+import { signInWithGoogle } from "../../firebase/firebase.utils";
+
+
 import './sign-in.styles.scss';
 
 
@@ -43,6 +47,10 @@ class SignIn extends React.Component {
                 <FormInput label='password' name='password' value={this.state.password} type='password' handleChange={this.handleChange} required/>
 
                 <CustomButton type='submit'> Sign in </CustomButton>
+                <CustomButton onClick={signInWithGoogle} isGoogleSignIn>
+                     Sign in with Google 
+                </CustomButton>
+
 
             </form>
         </div>
