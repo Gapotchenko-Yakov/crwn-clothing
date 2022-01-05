@@ -4,7 +4,7 @@ import 'firebase/auth';*/
 
 
 import { initializeApp } from "firebase/app"
-import { getFirestore, collection, doc } from "firebase/firestore"
+import { getFirestore, collection, doc, setDoc, getDoc } from "firebase/firestore"
 import { getAuth, GoogleAuthProvider, connectAuthEmulator, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
 
 
@@ -30,19 +30,19 @@ export const firestore = getFirestore(firebaseApp);
 export const createUserProfileDocument = async (userAuth, additionalData) => {
   if (!userAuth) return;
 
+
   const userRef = doc(firestore, `users/${userAuth.uid}`)
-  const snapShot = await userRef.get()
+  const snapshot = await getDoc(userRef)
 
-  console.log(snapShot)
 
-  if(!snapShot.exists) {
+  if(!snapshot.exists()) {
     const { displayName, email } = userAuth;
     const createdAt = new Date();
 
     try {
 
-      await userRef.set({
-        displayName,
+      await setDoc(userRef, {
+        displayName: displayName,
         email,
         createdAt,
         ...additionalData,

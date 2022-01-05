@@ -18,7 +18,7 @@ import Header from './components/header/header.component';
 
 import { auth, createUserProfileDocument } from './firebase/firebase.utils';
 
-
+import { onSnapshot } from 'firebase/firestore';
 
 
 class App extends React.Component {
@@ -34,11 +34,20 @@ class App extends React.Component {
 
   componentDidMount() {
     this.unsubscribeFromAuth = auth.onAuthStateChanged( async userAuth => {
-      
-      
-      //this.setState({ currentUser: user })
-      createUserProfileDocument(userAuth)
-      //console.log('user  ', user)
+      if(userAuth) {
+        //this.setState({ currentUser: user })
+        const userRef = await createUserProfileDocument(userAuth)
+
+        onSnapshot(userRef, snapShot => {
+          this.setState({
+            id: snapShot.id,
+            ...snapShot.data(),
+          })
+        })
+
+      } else {
+        this.setState({currentUser: userAuth})
+      }
     })
   }
 
