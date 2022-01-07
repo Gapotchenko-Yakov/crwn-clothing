@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Route,
   Routes,
+  Navigate,
   
   } from 'react-router-dom';
 import { connect } from 'react-redux';
@@ -64,7 +65,7 @@ class App extends React.Component {
   
           <Route path="/" element={<Homepage />} />
           <Route path='/shop' element={<ShopPage />} />
-          <Route path='/signin' element={<SignInAndSignUpPage />} />
+          <Route path='/signin' element={this.props.currentUser ? <Navigate to='/'/> : <SignInAndSignUpPage />} />
           <Route path="/*" element={<h1> Page not found </h1>} />
   
   
@@ -76,10 +77,18 @@ class App extends React.Component {
   
 }
 
+const mapStateToProps = state => ({
+  currentUser: state.user.currentUser,
+
+})
+
 const mapDispatchToProps = dispatch => ({
   setCurrentUser: user => dispatch(setCurrentUser(user)),
 
 })
 
-export default connect(null, mapDispatchToProps)(App);
+export default connect(
+  mapStateToProps,
+  mapDispatchToProps
+  )(App);
 
