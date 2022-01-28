@@ -6,7 +6,8 @@ import {
   
   } from 'react-router-dom';
 import { connect } from 'react-redux';
-
+import { selectCurrentUser } from './redux/user/user.selectors';
+import { createStructuredSelector } from 'reselect';
 
 import './App.css';
 
@@ -77,8 +78,8 @@ class App extends React.Component {
   
 }
 
-const mapStateToProps = state => ({
-  currentUser: state.user.currentUser,
+const mapStateToProps = createStructuredSelector({
+  currentUser: selectCurrentUser,
 
 })
 

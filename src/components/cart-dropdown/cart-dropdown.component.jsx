@@ -1,5 +1,6 @@
 import React from "react";
 import CustomButton from "../custom-button/custom-button.component";
+import { createStructuredSelector } from "reselect";
 
 import './cart-dropdown.styles.scss';
 import CartItem from "../cart-item/cart-item.component";
@@ -16,8 +17,8 @@ const CartDropdown = ({cartItems}) => (
 );
 
 
-const mapStateToProps = (state) => ({
-    cartItems: selectCartItems(state),
+const mapStateToProps = createStructuredSelector({
+    cartItems: selectCartItems,
 })
 
 
