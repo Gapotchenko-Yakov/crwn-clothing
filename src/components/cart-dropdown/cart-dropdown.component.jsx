@@ -5,17 +5,25 @@ import { createStructuredSelector } from "reselect";
 import './cart-dropdown.styles.scss';
 import CartItem from "../cart-item/cart-item.component";
 import { connect } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { selectCartItems } from "../../redux/cart/cart.selectors";
 
-const CartDropdown = ({cartItems}) => (
+const CartDropdown = ({cartItems, history}) => {
+    const navigate = useNavigate();
+    console.log('navigate    ', navigate)
+    return (
     <div className="cart-dropdown">
         <div className="cart-items">
-            {cartItems.map(item => <CartItem key={item.id} item={item} />)}
+            { cartItems.length ?
+             cartItems.map(item => <CartItem key={item.id} item={item} />)
+             :
+            <span className="empty-message"> Your cart is empty </span>
+            }
         </div>
-        <CustomButton> GO TO CHECKOUT </CustomButton>
+        <CustomButton onClick={() => navigate('/checkout')}> GO TO CHECKOUT </CustomButton>
     </div>
 );
-
+}
 
 const mapStateToProps = createStructuredSelector({
     cartItems: selectCartItems,

@@ -22,3 +22,11 @@ export const selectCartItemsCount = createSelector(
         )
 )
 
+export const selectCartTotal = createSelector(
+    [selectCartItems],
+    cartItems =>
+        cartItems.reduce(
+            (resQuantity, cartItem) => resQuantity + cartItem.quantity * cartItem.price,
+            0
+        )
+)
