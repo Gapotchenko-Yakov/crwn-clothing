@@ -7,8 +7,10 @@ import CartItem from "../cart-item/cart-item.component";
 import { connect } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { selectCartItems } from "../../redux/cart/cart.selectors";
+import { toggleCartHidden } from '../../redux/cart/cart.actions'
 
-const CartDropdown = ({cartItems, history}) => {
+
+const CartDropdown = ({cartItems, dispatch}) => {
     const navigate = useNavigate();
     console.log('navigate    ', navigate)
     return (
@@ -20,7 +22,12 @@ const CartDropdown = ({cartItems, history}) => {
             <span className="empty-message"> Your cart is empty </span>
             }
         </div>
-        <CustomButton onClick={() => navigate('/checkout')}> GO TO CHECKOUT </CustomButton>
+        <CustomButton onClick={() => {
+            dispatch(toggleCartHidden())
+            navigate('/checkout')
+        }}> 
+            GO TO CHECKOUT 
+        </CustomButton>
     </div>
 );
 }
