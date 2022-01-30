@@ -2,14 +2,19 @@ import React from "react";
 
 import './checkout-item.styles.scss'
 
-const CheckoutItem = ({cartItem: {name, quantity, price}}) => (
+const CheckoutItem = ({cartItem: {name, quantity, price, imageUrl}}) => {
+    
+    return (
     <div className="checkout-item">
         <div className="image-container">
-            <img src="" alt="checkout item" />
+            <img src={imageUrl} alt="item" />
         </div>
-        <span className="name"></span>
-        <span className="quantity"></span>
-        <span className="price"></span>
+        <span className="name">{name}</span>
+        <span className="quantity">{quantity}</span>
+        <span className="price">{price}</span>
         <div className="remove-button"> &#10005; </div>
     </div>
 )
+    }
+
+export default CheckoutItem;
