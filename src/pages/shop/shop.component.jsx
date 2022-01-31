@@ -1,33 +1,24 @@
 import React from "react";
 
-import SHOP_DATA from "./shop.data";
 import CollectionPreview from "../collection-preview/collection-preview.component";
+import {connect} from 'react-redux';
+import {createStructuredSelector} from 'reselect'
+import { selectShopCollections } from "../../redux/shop/shop.selectors";
 
-
-class ShopPage extends React.Component {
-    constructor(props) {
-        super(props)
-
-
-        this.state = {
-            collections: SHOP_DATA,
-        
-        }
-    }
-
-    render() {
-        return (
+const ShopPage = ({collections}) => (
             <>
                 <div className="shop-page">
                     {
-                        this.state.collections.map(({id, ...other}) => <CollectionPreview key={id} {...other}/>)
+                        collections.map(({id, ...other}) => <CollectionPreview key={id} {...other}/>)
                     }
                 </div>
             </>
-
         )
-    }
 
-}
 
-export default ShopPage;
+const mapStateToProps = createStructuredSelector({
+    collections: selectShopCollections,
+})
+
+export default connect(mapStateToProps)(ShopPage);
+
