@@ -1,11 +1,17 @@
 import React from "react";
+import { Route, Routes } from "react-router-dom";
+import CollectionPage from "../collection/collection.component";
 
 import CollectionsOverview from "../collections-overview/collections-overview.component";
 
-const ShopPage = ({collections}) => (
+const ShopPage = () => (
             <>
                 <div className="shop-page">
-                    <CollectionsOverview />
+                    <Routes>
+                        <Route path='/' element={<CollectionsOverview />} />
+                        <Route path=':collectionId' element={<CollectionPage />} />
+                    </Routes>
+                   
                 </div>
             </>
         )
