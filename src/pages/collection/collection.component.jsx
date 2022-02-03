@@ -33,7 +33,11 @@ const CollectionPage = ({params, collection}) => {
             <>
                 <div className="collection-page">
                    <h2> COLLECTION PAGE </h2>
-                   {collection}
+                   {Object.values(collection).map( item => (
+                     <div>
+                       {item}
+                      </div>
+                     ))}
                 </div>
             </>
         );
@@ -49,5 +53,5 @@ const mapStateToProps = (state, ownProps) => {
 }
 
 
-export default connect(mapStateToProps)(myWithRouterHOC(CollectionPage));
+export default myWithRouterHOC(connect(mapStateToProps)(CollectionPage));
 
